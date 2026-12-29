@@ -36,6 +36,17 @@ describe('Invoking submitFollow on an action', async () => {
     expect(updatedState.data).to.eql({foo: 'baz'});
   });
 
+  it('should return the existing resource when an HTTP status 303 is received', async ({testApplicationUris}) => {
+    const serverUri = testApplicationUris.createTenantUri();
+    const ketting = new Ketting(serverUri + '/hal-forms.json');
+
+    const state = await ketting.go().get();
+    const existingResource = await state.action('createExisting').submitFollow({title: 'Posted resource'});
+
+    expect(existingResource).to.be.an.instanceof(Resource);
+    expect(existingResource.uri).to.eq(serverUri + '/hal2.json');
+  });
+
   it('should throw an exception when there was an HTTP error', async ({testApplicationUris}) => {
     const serverUri = testApplicationUris.createTenantUri();
     const ketting = new Ketting(serverUri + '/hal-forms.json');

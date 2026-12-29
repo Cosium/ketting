@@ -292,6 +292,15 @@ export class TestApplication {
         })
     );
 
+    // Redirect a POST to an existing resource
+    koa.use(
+      route('/:tenantId/see-other')
+        .post((ctx: Context) => {
+          ctx.response.status = 303;
+          ctx.response.set('Location', '/' + ctx.params.tenantId + '/hal2.json');
+        })
+    );
+
     // Reset the server to the beginning state
     koa.use(
       route('/:tenantId/reset')
