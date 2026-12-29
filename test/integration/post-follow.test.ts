@@ -31,6 +31,19 @@ describe('Issuing a POST request', async () => {
     expect(existingResource.uri).to.equal(tenantUri + '/hal2.json');
   });
 
+  it('should return the new resource when a redirected request receives a HTTP status 201', async ({testApplicationUris}) => {
+    const tenantUri = testApplicationUris.createTenantUri();
+    const resource = new Ketting(tenantUri + '/hal1.json').go('temporary-redirect');
+
+    const newResource = await resource.postFollow({
+      data: { title: 'Posted resource' }
+    });
+
+    expect(newResource.uri).to.equal(tenantUri + '/1.json');
+    const newState = await newResource.get();
+    expect(newState.data).to.eql({title: 'Posted resource'});
+  });
+
   it('should throw an exception when there was a HTTP error', async ({testApplicationUris}) => {
     const ketting = new Ketting(testApplicationUris.createTenantUri() + '/hal1.json');
 

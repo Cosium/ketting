@@ -301,6 +301,15 @@ export class TestApplication {
         })
     );
 
+    // Redirect a POST to a resource that accepts it
+    koa.use(
+      route('/:tenantId/temporary-redirect')
+        .post((ctx: Context) => {
+          ctx.response.status = 307;
+          ctx.response.set('Location', '/' + ctx.params.tenantId + '/hal1.json');
+        })
+    );
+
     // Reset the server to the beginning state
     koa.use(
       route('/:tenantId/reset')
