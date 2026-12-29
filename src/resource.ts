@@ -225,7 +225,7 @@ export class Resource<T = any> extends EventEmitter {
     if (response.redirected) {
       return this.go(response.url);
     }
-    throw new Error('Did not receive a 201, 204 or 205 status code so we could not follow to the next resource');
+    throw new Error('Did not receive a 201, 204 or 205 status code, nor a redirection, so we could not follow to the next resource');
 
   }
 
