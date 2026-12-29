@@ -162,12 +162,12 @@ export class SimpleAction<TFormData extends Record<string, any>> implements Acti
       case 204 :
       case 205 :
         return this.client.go(uri.toString());
-      default:
-        if (response.redirected) {
-          return this.client.go(response.url);
-        }
-        throw new Error('Did not receive a 201, 204 or 205 status code so we could not follow to the next resource');
     }
+
+    if (response.redirected) {
+      return this.client.go(response.url);
+    }
+    throw new Error('Did not receive a 201, 204 or 205 status code so we could not follow to the next resource');
   }
 
   private validateForm(formData: TFormData): TFormData {

@@ -220,12 +220,12 @@ export class Resource<T = any> extends EventEmitter {
       case 204 :
       case 205 :
         return this;
-      default:
-        if (response.redirected) {
-          return this.go(response.url);
-        }
-        throw new Error('Did not receive a 201, 204 or 205 status code so we could not follow to the next resource');
     }
+
+    if (response.redirected) {
+      return this.go(response.url);
+    }
+    throw new Error('Did not receive a 201, 204 or 205 status code so we could not follow to the next resource');
 
   }
 
